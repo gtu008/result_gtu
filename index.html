@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GTU Result Portal</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f5f5f5;
+    }
+    .box {
+      background: white;
+      padding: 30px;
+      margin: 100px auto;
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, button {
+      padding: 10px;
+      width: 90%;
+      margin: 10px;
+    }
+    #loading {
+      display: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>GTU Result</h2>
+
+  <input type="text" id="seat" placeholder="Enter Seat No">
+
+  <button onclick="checkResult()">View Result</button>
+
+  <p id="loading">Checking Result...</p>
+</div>
+
+<script>
+function checkResult() {
+  let seat = document.getElementById("seat").value;
+
+  if (seat === "") {
+    alert("Please enter seat number");
+    return;
+  }
+
+  document.getElementById("loading").style.display = "block";
+
+  setTimeout(() => {
+    window.location.href = "result.html";
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
