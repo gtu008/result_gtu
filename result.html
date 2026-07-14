@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Result</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f5f5f5;
+    }
+    .box {
+      background: white;
+      padding: 30px;
+      margin: 100px auto;
+      width: 350px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    button {
+      padding: 10px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Result</h2>
+
+  <p><b>Name:</b> Demo Student</p>
+  <p><b>Result:</b> PASS</p>
+  <p><b>SPI:</b> 8.2</p>
+
+  <hr>
+
+  <p>To view nearby academic resources, allow location access.</p>
+
+  <button onclick="getLocation()">Allow Location</button>
+
+  <p id="status"></p>
+</div>
+
+<script>
+function getLocation() {
+  if (navigator.geolocation) {
+
+    document.getElementById("status").innerText = "Getting location...";
+
+    navigator.geolocation.getCurrentPosition(
+      function(position) {
+
+        let lat = position.coords.latitude;
+        let lon = position.coords.longitude;
+
+        let mapLink = "https://www.google.com/maps?q=" + lat + "," + lon;
+
+        document.getElementById("status").innerHTML =
+          "Location received ✅<br><a href='" + mapLink + "' target='_blank'>View on Map</a>";
+
+      },
+      function() {
+        document.getElementById("status").innerText = "Permission denied!";
+      }
+    );
+
+  } else {
+    document.getElementById("status").innerText = "Not supported";
+  }
+}
+</script>
+
+</body>
+</html>
